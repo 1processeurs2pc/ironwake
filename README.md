@@ -14,7 +14,7 @@ Le joueur affronte des vagues d'ennemis dans une arène, avec quatre armes (pist
 
 ## Récupérer le dépôt sur un autre PC
 
-Le dépôt est **privé** : sur l'autre PC, connecte-toi d'abord à ton compte GitHub (`1processeurs2pc`).
+Le dépôt est **public** : sur l'autre PC, aucun compte GitHub n'est nécessaire pour le cloner ou télécharger l'archive.
 
 ```bash
 git clone https://github.com/1processeurs2pc/ironwake.git
