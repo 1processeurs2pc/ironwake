@@ -96,8 +96,8 @@ impl NavGrid {
             .fold(f32::NEG_INFINITY, f32::max);
 
         let cell_size = NAV_CELL_SIZE;
-        let cols = (((max_x - min_x) / cell_size).floor() as usize).max(0);
-        let rows = (((max_z - min_z) / cell_size).floor() as usize).max(0);
+        let cols = ((max_x - min_x) / cell_size).floor() as usize;
+        let rows = ((max_z - min_z) / cell_size).floor() as usize;
         let colliders = arena.colliders();
         let radius = agent_radius.max(0.0);
         let half_height = (agent_height * 0.5).max(0.05);

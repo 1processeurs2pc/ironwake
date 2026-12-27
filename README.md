@@ -12,6 +12,17 @@ Le joueur affronte des vagues d'ennemis dans une arène, avec quatre armes (pist
   `sudo apt install libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev` (voir `.github/workflows/ci.yml`).
 - Un GPU Vulkan ou DX12 pour jouer (le build, lui, n'en a pas besoin).
 
+## Récupérer le dépôt sur un autre PC
+
+Le dépôt est **privé** : sur l'autre PC, connecte-toi d'abord à ton compte GitHub (`1processeurs2pc`).
+
+```bash
+git clone https://github.com/1processeurs2pc/ironwake.git
+cd ironwake
+```
+
+Sans Git, tu peux aussi télécharger une archive : page du dépôt → bouton **Code** → **Download ZIP**, puis décompresse le dossier.
+
 ## Commandes
 
 Depuis la racine du dépôt :
@@ -51,4 +62,4 @@ tools/         manifeste et script Blender du pipeline d'assets
 
 ## Intégration continue
 
-`.github/workflows/ci.yml` lance le formatage, clippy et les tests du noyau, puis `cargo check` de l'application sous Windows et Linux. Ce workflow n'a jamais tourné avant la mise en ligne : un échec reste possible tant que l'application n'est pas recompilée.
+`.github/workflows/ci.yml` tourne à chaque push : formatage, clippy et tests du noyau, puis clippy et `cargo check` de l'application sous Windows et Linux. Les résultats sont dans l'onglet **Actions** du dépôt.
