@@ -527,7 +527,7 @@ mod tests {
             spec.attack_windup_secs + 0.05,
         );
         assert!(
-            !intents.iter().any(|i| *i == EnemyIntent::Attack),
+            !intents.contains(&EnemyIntent::Attack),
             "le coup de mêlée ne doit pas toucher une cible sortie de portée"
         );
         assert!(matches!(brain.activity(), EnemyActivity::Recover { .. }));
@@ -551,7 +551,7 @@ mod tests {
             false,
             spec.attack_windup_secs + 0.1,
         );
-        assert!(!intents.iter().any(|i| *i == EnemyIntent::Attack));
+        assert!(!intents.contains(&EnemyIntent::Attack));
         assert!(matches!(brain.activity(), EnemyActivity::Recover { .. }));
 
         // Cible visible, mais hors de portée (20 m > 15 m) : le tireur avance.

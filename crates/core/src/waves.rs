@@ -390,9 +390,11 @@ mod tests {
 
     #[test]
     fn sizeable_waves_can_include_every_archetype() {
-        let mut config = WaveConfig::default();
-        config.start_delay_secs = 0.0;
-        config.base_budget = 40;
+        let config = WaveConfig {
+            start_delay_secs: 0.0,
+            base_budget: 40,
+            ..Default::default()
+        };
         let mut director = WaveDirector::new(config, 1234);
         director.tick(0.0, 0);
         let mut seen_stalker = false;
