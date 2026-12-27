@@ -1,0 +1,25 @@
+# Rust
+/target
+**/*.rs.bk
+*.pdb
+
+# Dossier interne de Freebuff Desktop (chats locaux)
+.freebuff/
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Sauvegardes Blender générées par l'artiste
+Assets/**/*.blend1
+
+# Sorties de l'outil de conversion d'assets
+tools/asset_pipeline/.cache/
+tools/asset_pipeline/reports/last_run_report.json
+
+# Pack d'art brut du fournisseur (~710 Mo de FBX, .blend et textures) : trop
+# lourd pour Git. Les assets utilisés par le jeu sont dans Assets/game/.
+# Voir README.md (§ Assets) pour le remettre sur une autre machine.
+Assets/RetroWeaponsPack/

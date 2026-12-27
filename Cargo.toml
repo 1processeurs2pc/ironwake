@@ -1,0 +1,40 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/game"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97.1"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[workspace.dependencies]
+ironwake-core = { path = "crates/core" }
+bevy = { version = "0.20.1", features = ["file_watcher"] }
+glam = "0.33"
+serde = { version = "1.0", features = ["derive"] }
+ron = "0.12"
+
+# Profil de développement : le code du jeu compile vite, les dépendances
+# (Bevy, wgpu, ...) sont optimisées pour rester jouables en permanence.
+# Pas d'informations de débogage pour les dépendances : moins de RAM et de
+# temps de compilation (utile sur les machines modestes) ; le code du jeu,
+# lui, garde ses informations de débogage.
+[profile.dev]
+opt-level = 1
+
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
+# Scripts de build et macros procédurales (syn, serde_derive, ...) : compilés
+# sans optimisation ni informations de débogage. Ils s'exécutent une seule
+# fois à la compilation ; les compiler vite accélère nettement les builds.
+[profile.dev.build-override]
+opt-level = 0
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

@@ -1,0 +1,5 @@
+# `cargo run` s'exécute depuis la racine du workspace : Bevy doit trouver le
+# dossier `Assets/` à la racine, quel que soit le crate lancé.
+# (Le crate `ironwake` configure aussi `AssetPlugin { file_path: "Assets" }`.)
+[env]
+BEVY_ASSET_ROOT = { value = ".", relative = true }

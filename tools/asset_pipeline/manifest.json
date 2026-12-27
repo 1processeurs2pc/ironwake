@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "comment": "Pipeline d'assets IRONWAKE : sources brutes (FBX/textures) -> Assets/game (GLB/textures). Voir docs/02-architecture-technique.md, section 7. fbx_texture_name = nom du PNG attendu par le FBX (pour un convertisseur web qui associe les textures par nom de fichier, renommer une copie de albedo).",
+  "asset_root": "Assets",
+  "output_root": "Assets/game",
+  "report": "tools/asset_pipeline/reports/last_run_report.json",
+  "textures": [
+    {
+      "source": "RetroWeaponsPack/FX/Textures/MuzzleFlash.png",
+      "output": "textures/fx/muzzle_flash.png"
+    },
+    {
+      "source": "RetroWeaponsPack/FX/Textures/LowRes_Noise.png",
+      "output": "textures/fx/lowres_noise.png"
+    },
+    {
+      "source": "RetroWeaponsPack/Guns/AdditionalMeshes/Projectiles/Texture/Projectiles_Albedo.png",
+      "output": "textures/fx/projectiles_albedo.png"
+    },
+    {
+      "source": "RetroWeaponsPack/FP_Arms/Texture/FPS_Arms_Albedo.png",
+      "output": "textures/arms/fps_arms_albedo.png"
+    }
+  ],
+  "items": [
+    {
+      "id": "blockout_kit",
+      "kind": "static_pack",
+      "output": "models/props/blockout_kit.glb",
+      "sources": ["BlockoutAssets/BasicBlockoutMeshes.fbx"],
+      "expected_max_dimension_m": 2.0,
+      "notes": "Cube 2 m, capsule 1x1x2 m, plans 2x2 m après conversion cm -> m."
+    },
+    {
+      "id": "fx_and_props",
+      "kind": "static_pack",
+      "output": "models/fx/fx_and_props.glb",
+      "sources": [
+        "RetroWeaponsPack/Guns/AdditionalMeshes/Projectiles/FbxFile/Projectiles.fbx",
+        "RetroWeaponsPack/FX/Meshes/ParticleBasePlane.fbx",
+        "RetroWeaponsPack/FX/Meshes/Smoke_Mesh.fbx",
+        "RetroWeaponsPack/FX/Meshes/Wallhit_Debris.fbx"
+      ],
+      "name_prefixes": {
+        "Projectiles.fbx": "proj_",
+        "ParticleBasePlane.fbx": "fx_plane_",
+        "Smoke_Mesh.fbx": "fx_smoke_",
+        "Wallhit_Debris.fbx": "fx_debris_"
+      },
+      "expected_max_dimension_m": 0.5,
+      "notes": "Douilles, projectiles, plans de particules, fumée et débris d'impact. Les matériaux FX sont à refaire dans Bevy (textures dans Assets/game/textures/fx)."
+    }
+  ],
+  "weapons": [
+    {
+      "id": "pistol",
+      "source": "RetroWeaponsPack/Guns/Pistol_01/FbxFiles/Pistol_01.fbx",
+      "albedo": "RetroWeaponsPack/Guns/Pistol_01/Textures/Pistol_01_Albedo.png",
+      "fbx_texture_name": "Pistol_01_Albedo.png",
+      "icon": "RetroWeaponsPack/Guns/Pistol_01/Textures/Pistol_01_silhouette.png",
+      "output_model": "models/weapons/pistol_01.glb",
+      "output_icon": "icons/weapon_pistol.png",
+      "animations": [
+        { "name": "base_pose", "source": "RetroWeaponsPack/Guns/Pistol_01/FbxFiles/Animations/Pistol_01_BasePose.fbx" },
+        { "name": "empty_magazine", "source": "RetroWeaponsPack/Guns/Pistol_01/FbxFiles/Animations/Pistol_01_EmptyMagazine.fbx" },
+        { "name": "fire", "source": "RetroWeaponsPack/Guns/Pistol_01/FbxFiles/Animations/Pistol_01_Fire.fbx" },
+        { "name": "reload", "source": "RetroWeaponsPack/Guns/Pistol_01/FbxFiles/Animations/Pistol_01_Reload.fbx" }
+      ]
+    },
+    {
+      "id": "rifle",
+      "source": "RetroWeaponsPack/Guns/Rifle_01/Fbx_Files/Rifle_01.fbx",
+      "albedo": "RetroWeaponsPack/Guns/Rifle_01/Textures/Rifle_01_Albedo.png",
+      "fbx_texture_name": "Rifle_Albedo_Detailed.png",
+      "icon": "RetroWeaponsPack/Guns/Rifle_01/Textures/Rifle_01_silhouette.png",
+      "output_model": "models/weapons/rifle_01.glb",
+      "output_icon": "icons/weapon_rifle.png",
+      "animations": [
+        { "name": "base_pose", "source": "RetroWeaponsPack/Guns/Rifle_01/Fbx_Files/Animations/Rifle_01_BasePose.fbx" },
+        { "name": "fire", "source": "RetroWeaponsPack/Guns/Rifle_01/Fbx_Files/Animations/Rifle_01_Fire.fbx" },
+        { "name": "reload", "source": "RetroWeaponsPack/Guns/Rifle_01/Fbx_Files/Animations/Rifle_01_Reload.fbx" }
+      ]
+    },
+    {
+      "id": "smg",
+      "source": "RetroWeaponsPack/Guns/SMG_01/Fbx_Files/SMG_01.fbx",
+      "albedo": "RetroWeaponsPack/Guns/SMG_01/Textures/SMG_01_Albedo.png",
+      "fbx_texture_name": "SmallSMG_Albedo.png",
+      "icon": "RetroWeaponsPack/Guns/SMG_01/Textures/SMG_01_silhouette.png",
+      "output_model": "models/weapons/smg_01.glb",
+      "output_icon": "icons/weapon_smg.png",
+      "animations": [
+        { "name": "base_pose", "source": "RetroWeaponsPack/Guns/SMG_01/Fbx_Files/Animations/SMG_01_BasePose.fbx" },
+        { "name": "fire", "source": "RetroWeaponsPack/Guns/SMG_01/Fbx_Files/Animations/SMG_01_Fire.fbx" },
+        { "name": "reload", "source": "RetroWeaponsPack/Guns/SMG_01/Fbx_Files/Animations/SMG_01_Reload.fbx" }
+      ]
+    },
+    {
+      "id": "shotgun",
+      "source": "RetroWeaponsPack/Guns/Shotgun_01/FbxFiles/Shotgun_01.fbx",
+      "albedo": "RetroWeaponsPack/Guns/Shotgun_01/Textures/Shotgun_01_Albedo.png",
+      "fbx_texture_name": "Shotgun_Albedo.png",
+      "icon": "RetroWeaponsPack/Guns/Shotgun_01/Textures/Shotgun_01_silhouette.png",
+      "output_model": "models/weapons/shotgun_01.glb",
+      "output_icon": "icons/weapon_shotgun.png",
+      "animations": [
+        { "name": "base_pose", "source": "RetroWeaponsPack/Guns/Shotgun_01/FbxFiles/Animations/Shotgun_01_BasePose.fbx" },
+        { "name": "fire", "source": "RetroWeaponsPack/Guns/Shotgun_01/FbxFiles/Animations/Shotgun_01_Fire.fbx" },
+        { "name": "reload_step", "source": "RetroWeaponsPack/Guns/Shotgun_01/FbxFiles/Animations/Shotgun_01_ReloadStep.fbx" },
+        { "name": "reload_end", "source": "RetroWeaponsPack/Guns/Shotgun_01/FbxFiles/Animations/Shotgun_01_ReloadEnd.fbx" }
+      ]
+    }
+  ],
+  "fp_arms": {
+    "source": "RetroWeaponsPack/FP_Arms/FBX_Files/FP_Arms.fbx",
+    "albedo": "RetroWeaponsPack/FP_Arms/Texture/FPS_Arms_Albedo.png",
+    "weapons": [
+      {
+        "id": "pistol",
+        "file_prefix": "FP_Arms_Pistol_01_",
+        "anim_dir": "RetroWeaponsPack/FP_Arms/FBX_Files/Animations/Pistol_01_Animations",
+        "output_glb": "models/arms/fp_arms_pistol.glb"
+      },
+      {
+        "id": "rifle",
+        "file_prefix": "FP_Arms_Rifle_01_",
+        "anim_dir": "RetroWeaponsPack/FP_Arms/FBX_Files/Animations/Rifle_01_Animations",
+        "output_glb": "models/arms/fp_arms_rifle.glb"
+      },
+      {
+        "id": "smg",
+        "file_prefix": "FP_Arms_SMG_01_",
+        "anim_dir": "RetroWeaponsPack/FP_Arms/FBX_Files/Animations/SMG_01_Animations",
+        "output_glb": "models/arms/fp_arms_smg.glb"
+      },
+      {
+        "id": "shotgun",
+        "file_prefix": "FP_Arms_Shotgun_01_",
+        "anim_dir": "RetroWeaponsPack/FP_Arms/FBX_Files/Animations/Shotgun_01_Animations",
+        "output_glb": "models/arms/fp_arms_shotgun.glb"
+      }
+    ]
+  }
+}

@@ -1,0 +1,19 @@
+// Fusil d'assaut — emplacement 2 (touche 2).
+// Miroir de `ironwake_core::catalogue::rifle()`, vérifié par un test.
+(
+    id: rifle,
+    name: "AR-7 Vanguard",
+    magazine_size: 30,
+    reserve_max: 150,
+    damage: 24.0,
+    pellets: 1,
+    rpm: 600.0,
+    reload_secs: 3.3,
+    spread_deg: 0.7,
+    ads_spread_mult: 0.35,
+    recoil_pitch_deg: 1.3,
+    range_m: 70.0,
+    falloff_start_m: 35.0,
+    fire_mode: auto,
+    move_speed_mult: 0.92,
+)

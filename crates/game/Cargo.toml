@@ -1,0 +1,21 @@
+[package]
+name = "ironwake"
+description = "IRONWAKE — FPS rétro construit avec Bevy."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "ironwake"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ironwake"
+path = "src/main.rs"
+
+[dependencies]
+ironwake-core.workspace = true
+bevy.workspace = true
+ron.workspace = true

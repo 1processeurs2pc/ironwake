@@ -1,0 +1,19 @@
+// Pistolet-mitrailleur — emplacement 3 (touche 3).
+// Miroir de `ironwake_core::catalogue::smg()`, vérifié par un test.
+(
+    id: smg,
+    name: "K-9 Wasp",
+    magazine_size: 32,
+    reserve_max: 160,
+    damage: 15.0,
+    pellets: 1,
+    rpm: 850.0,
+    reload_secs: 2.75,
+    spread_deg: 1.6,
+    ads_spread_mult: 0.6,
+    recoil_pitch_deg: 0.9,
+    range_m: 30.0,
+    falloff_start_m: 12.0,
+    fire_mode: auto,
+    move_speed_mult: 0.97,
+)

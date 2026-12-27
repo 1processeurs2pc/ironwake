@@ -1,0 +1,21 @@
+// Fusil à pompe — emplacement 4 (touche 4).
+// Miroir de `ironwake_core::catalogue::shotgun()`, vérifié par un test.
+// Note : le rechargement balle par balle (ReloadStart/Step/End) arrive en M4 ;
+// en M1, `reload_secs` est la durée totale simplifiée.
+(
+    id: shotgun,
+    name: "M-4 Breaker",
+    magazine_size: 6,
+    reserve_max: 30,
+    damage: 9.0,
+    pellets: 8,
+    rpm: 75.0,
+    reload_secs: 3.2,
+    spread_deg: 4.0,
+    ads_spread_mult: 0.8,
+    recoil_pitch_deg: 5.0,
+    range_m: 18.0,
+    falloff_start_m: 6.0,
+    fire_mode: semi,
+    move_speed_mult: 0.9,
+)

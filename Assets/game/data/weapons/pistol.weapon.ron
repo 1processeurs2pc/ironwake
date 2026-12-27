@@ -1,0 +1,19 @@
+// Pistolet — emplacement 1 (touche 1).
+// Miroir de `ironwake_core::catalogue::pistol()`, vérifié par un test.
+(
+    id: pistol,
+    name: "P-12 Sidearm",
+    magazine_size: 12,
+    reserve_max: 60,
+    damage: 26.0,
+    pellets: 1,
+    rpm: 360.0,
+    reload_secs: 1.5,
+    spread_deg: 0.9,
+    ads_spread_mult: 0.5,
+    recoil_pitch_deg: 2.2,
+    range_m: 40.0,
+    falloff_start_m: 18.0,
+    fire_mode: semi,
+    move_speed_mult: 1.0,
+)
